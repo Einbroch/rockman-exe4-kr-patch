@@ -285,6 +285,10 @@ def main():
                     result_writes,result_meta=build_result_labels(p,key,rom,args.menu_font.parent/'Galmuri9.bdf')
                     for at,final,writer in result_writes:plan(at,final,writer)
                     extension['result_labels']=result_meta
+                    from title_logo import build as build_title_logo
+                    appended,logo_writes,logo_layout,logo_meta=build_title_logo(p,key,rom,appended)
+                    for at,final,writer in logo_writes:plan(at,final,writer)
+                    extension['layout']+=logo_layout;extension['title_logo']=logo_meta
                     from ram_budgets import header_move
                     for at,final,writer in header_move(p,key,rom):plan(at,final,writer)
                     extension['mail_header_buffer']='archive 6 decoded at 0x0202C800 (was 0x0202B000) so the Korean archive 7 fits before it'

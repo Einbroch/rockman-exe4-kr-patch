@@ -9,9 +9,12 @@
 |---|---|
 | `tools/` | 빌드·검증 스크립트(Python)와 `tools/specs/` 의 주소·형식 명세 |
 | `translations/` | 한국어 번역 파일. `story_korean/` 대사 배치, `menu_korean.json` 메뉴·라벨, `chip_*` 칩 이름·설명 등 |
+| `art/` | 타이틀 한글 로고 그림(`title_logo/red_sun.png`, `blue_moon.png`) |
 | `docs/` | 작업 기록(`HANDOFF.md`, `WORK_LOG.md`)과 작업 폴더 설명서(`WORK_README.md`) |
 
 `translations/story_source.jsonl` 은 대사 번역 대조용으로 원문 일본어 줄을 담고 있습니다.
+
+빌드 순서는 `tools/build_chain.sh` 에 있습니다.
 
 ## 빌드에 필요한 것(포함되지 않음)
 

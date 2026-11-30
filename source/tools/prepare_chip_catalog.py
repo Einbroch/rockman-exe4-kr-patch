@@ -5,7 +5,7 @@ from analyze_project import PROFILES,sha,check_dependencies,payload
 from verify_tpi_index import parse_tpi
 from menu_extension import font_ink,prepare
 p=Path(__file__).resolve().parents[1]
-ap=argparse.ArgumentParser();ap.add_argument('--rom-dir',type=Path,required=True);ap.add_argument('--font',type=Path,required=True);ap.add_argument('--glossary',type=Path,default=p.parents[2]/'록맨 에그제 2/translations/glossary.tsv');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--rom-dir',type=Path,required=True);ap.add_argument('--font',type=Path,required=True);ap.add_argument('--glossary',type=Path,default=p.parents[2]/'Rockman exe 2/translations/glossary.tsv');a=ap.parse_args()
 check_dependencies(p);rs={sha(f.read_bytes()):f.read_bytes() for f in a.rom_dir.glob('*.gba')}
 author=p/'translations/chip_catalog_authored.tsv';rows=list(csv.DictReader(author.open(encoding='utf-8'),delimiter='\t'));proposals={int(x['chip_id']):x['korean'] for x in rows}
 approved=set(range(1,195))|set(range(201,291))|set(range(301,311))
